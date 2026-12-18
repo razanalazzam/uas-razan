@@ -8,7 +8,7 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: "OPENROUTER_API_KEY belum diatur di Vercel." });
   }
 
-  const model = process.env.OPENROUTER_MODEL || "openrouter/free";
+  const model = process.env.OPENROUTER_MODEL || "google/gemma-4-31b-it:free";
 
   let body = req.body;
   if (typeof body === "string") {
@@ -52,7 +52,8 @@ module.exports = async function handler(req, res) {
           { role: "user", content: message }
         ],
         temperature: 0.8,
-        max_tokens: 700
+        max_tokens: 1500,
+        reasoning: { enabled: false }
       })
     });
 
@@ -63,18 +64,18 @@ module.exports = async function handler(req, res) {
       return res.status(response.status).json({ error: errorMsg });
     }
 
-    const reply =
-      data &&
-      data.choices &&
-      data.choices[0] &&
-      data.choices[0].message &&
-      data.choices[0].message.content;
+    const choice = data && data.choices && data.choices[0];
+    const rawContent = choice && choice.message && choice.message.content;
+    const reply = typeof rawContent === "string" ? rawContent.trim() : "";
 
     if (!reply) {
-      return res.status(502).json({ error: "Model AI tidak mengembalikan jawaban." });
+      const reason = (choice && choice.finish_reason) || "unknown";
+      return res.status(502).json({
+        error: `Jawaban kosong dari ${data.model || model} (alasan: ${reason}).`
+      });
     }
 
-    return res.status(200).json({ reply: reply.trim(), model });
+    return res.status(200).json({ reply, model: data.model || model });
   } catch (err) {
     return res.status(500).json({ error: "Terjadi kendala koneksi ke server AI." });
   }
