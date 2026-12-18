@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>arpeggi. — kurator musik ai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --ink: #1B1C19;
+      --muted: #5C5E57;
+      --accent: #F15A26;
+      --line: rgba(27, 28, 25, 0.16);
+      --card: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 44px;
+    }
+
+    .brand {
+      font-family: "Anton", sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .tag {
+      font-family: "Caveat", cursive;
+      font-size: 1.3rem;
+      color: var(--muted);
+    }
+
+    .hero {
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: "Anton", sans-serif;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      line-height: 1.02;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 540px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      padding: 24px;
+      box-shadow: 6px 6px 0 var(--ink);
+      margin-bottom: 32px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 104px;
+      resize: vertical;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    textarea:focus {
+      border-color: var(--ink);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+
+    .chip {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-family: "Inter", sans-serif;
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    button[type="submit"] {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 1.5px solid var(--ink);
+      font-family: "Inter", sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 12px 24px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    button[type="submit"]:hover:not(:disabled) {
+      background: var(--ink);
+    }
+
+    button[type="submit"]:active:not(:disabled) {
+      transform: translate(2px, 2px);
+    }
+
+    button[type="submit"]:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .result-box {
+      display: none;
+      border-top: 2px solid var(--ink);
+      padding-top: 24px;
+    }
+
+    .result-box.visible {
+      display: block;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .result-title {
+      font-family: "Anton", sans-serif;
+      font-size: 1.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .model-badge {
+      font-size: 0.72rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      background: var(--card);
+    }
+
+    .result-content {
+      background: var(--card);
+      border: 1.5px solid var(--ink);
+      padding: 24px;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      white-space: pre-wrap;
+    }
+
+    .result-box.error .result-content {
+      border-color: var(--accent);
+      color: #9A2C0A;
+      background: #FFF5F1;
+    }
+
+    footer {
+      margin-top: auto;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 28px 18px 48px;
+      }
+
+      header {
+        margin-bottom: 32px;
+      }
+
+      .panel {
+        padding: 18px;
+        box-shadow: 4px 4px 0 var(--ink);
+      }
+
+      button[type="submit"] {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="brand">arpeggi<span>.</span></div>
+      <div class="tag">catatan putar harian</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">kurator musik berbasis ai</div>
+      <h1>putar lagu sesuai suasana sekarang.</h1>
+      <p class="subtitle">ceritain lagi ngapain, cuaca, atau mood lo sekarang. nanti ai pilihin 4–5 lagu yang nyambung buat nemenin.</p>
+    </section>
+
+    <section class="panel">
+      <form id="music-form">
+        <label for="mood-input">lagi ngerasa apa atau butuh teman untuk apa?</label>
+        <textarea
+          id="mood-input"
+          placeholder="contoh: hujan sore naik motor pulang kerja, pengen shoegaze atau indie lokal yang tenang tapi gak terlalu sedih"
+          required
+        ></textarea>
+
+        <div class="chips" aria-label="contoh cepat">
+          <button type="button" class="chip" data-text="hujan sore pulang naik motor, pengen shoegaze atau indie yang adem">hujan sore pulang</button>
+          <button type="button" class="chip" data-text="nugas larut malam biar fokus tapi gak ngantuk, dominan instrumen atau rock ringan">nugas tengah malam</button>
+          <button type="button" class="chip" data-text="kopi pagi sebelum mulai hari, nuansa indie lokal yang hangat dan santai">kopi pagi</button>
+          <button type="button" class="chip" data-text="olahraga sore atau lari interval, tempo cepat dan penuh energi">lari sore</button>
+        </div>
+
+        <div class="actions">
+          <span class="hint">tekan ctrl + enter buat langsung kirim</span>
+          <button type="submit" id="submit-btn">cariin lagu</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="result-box" class="result-box" aria-live="polite">
+      <div class="result-header">
+        <h2 class="result-title" id="result-title">rekomendasi buat lo</h2>
+        <span class="model-badge" id="model-badge" hidden></span>
+      </div>
+      <div class="result-content" id="result-content"></div>
+    </section>
+
+    <footer>
+      <span>arpeggi. — uas pengantar big data</span>
+      <span>razan muhammad al-azzam</span>
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("music-form");
+    const input = document.getElementById("mood-input");
+    const submitBtn = document.getElementById("submit-btn");
+    const resultBox = document.getElementById("result-box");
+    const resultTitle = document.getElementById("result-title");
+    const resultContent = document.getElementById("result-content");
+    const modelBadge = document.getElementById("model-badge");
+    const chips = document.querySelectorAll(".chip");
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        input.value = chip.getAttribute("data-text");
+        input.focus();
+      });
+    });
+
+    input.addEventListener("keydown", (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        form.requestSubmit();
+      }
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = input.value.trim();
+      if (!message) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "lagi milihin lagu...";
+      resultBox.classList.remove("error");
+      resultBox.classList.add("visible");
+      resultTitle.textContent = "lagi nyusun daftar putar";
+      resultContent.textContent = "tunggu sebentar ya, lagi nyari lagu yang paling pas...";
+      modelBadge.hidden = true;
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || "gagal dapet jawaban dari server.");
+        }
+
+        resultTitle.textContent = "rekomendasi buat lo";
+        resultContent.textContent = data.reply;
+
+        if (data.model) {
+          modelBadge.textContent = data.model;
+          modelBadge.hidden = false;
+        }
+      } catch (err) {
+        resultBox.classList.add("error");
+        resultTitle.textContent = "ada kendala";
+        resultContent.textContent = err.message || "koneksi bermasalah. coba lagi sebentar.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "cariin lagu";
+      }
+    });
+  </script>
+</body>
+</html>
